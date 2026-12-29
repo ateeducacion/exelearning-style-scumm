@@ -89,7 +89,8 @@
             parts.pop();
             return parts.join('/') + '/images/';
         }
-        return 'images/';
+        // In the isolated preview the theme script is inline.
+        return document.documentElement.id === 'exe-index' ? 'theme/images/' : '../theme/images/';
     }
     var IMG = imageBase();
 
